@@ -1,0 +1,11 @@
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\bin\Debug\net8.0\SaaSLoginConfigurator.Domain.deps.json
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\bin\Debug\net8.0\SaaSLoginConfigurator.Domain.dll
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\bin\Debug\net8.0\SaaSLoginConfigurator.Domain.pdb
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\SaaSLoginConfigurator.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\SaaSLoginConfigurator.Domain.AssemblyInfoInputs.cache
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\SaaSLoginConfigurator.Domain.AssemblyInfo.cs
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\SaaSLoginConfigurator.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\SaaSLoginConfigurator.Domain.dll
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\refint\SaaSLoginConfigurator.Domain.dll
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\SaaSLoginConfigurator.Domain.pdb
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Domain\obj\Debug\net8.0\ref\SaaSLoginConfigurator.Domain.dll

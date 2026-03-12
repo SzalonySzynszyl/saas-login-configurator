@@ -1,0 +1,230 @@
+@page "/tenant-settings"
+@rendermode InteractiveServer
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "TenantAdmin")]
+@using SaaSLoginConfigurator.Application.Tenant
+@inject SaaSLoginConfigurator.Web.Services.TenantLoginSettingsAppService TenantService
+
+<PageTitle>Tenant Settings</PageTitle>
+
+<h3>Tenant Login Settings</h3>
+
+@if (_loading)
+{
+    <p>Ładowanie...</p>
+}
+else if (_model is null || _editor is null)
+{
+    <div class="alert alert-danger">Nie udało się załadować ustawień.</div>
+}
+else
+{
+    <div class="alert alert-info">
+        <strong>Ograniczenia hosta:</strong><br />
+        Local login musi pozostać włączony: <strong>@(!_editor.AllowTenantToDisableLocalLogin ? "tak" : "nie")</strong><br />
+        Google login dozwolony: <strong>@(_editor.AllowGoogleLogin ? "tak" : "nie")</strong><br />
+        Microsoft login dozwolony: <strong>@(_editor.AllowMicrosoftLogin ? "tak" : "nie")</strong><br />
+        Minimalna długość hasła od: <strong>@_editor.MinPasswordLengthFloor</strong><br />
+        Maksymalna liczba błędnych prób do: <strong>@_editor.MaxFailedLoginAttemptsCeiling</strong><br />
+        Wymagana cyfra: <strong>@(_editor.RequireDigitMandatory ? "tak" : "nie")</strong><br />
+        Wymagany znak specjalny: <strong>@(_editor.RequireSpecialCharMandatory ? "tak" : "nie")</strong><br />
+        Maksymalna liczba providerów zewnętrznych: <strong>@_editor.MaxExternalProvidersPerTenant</strong>
+    </div>
+
+    <EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="TenantSettingsForm">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.LocalLoginEnabled"
+                               disabled="@(!_editor.AllowTenantToDisableLocalLogin)" />
+                Local login enabled
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.GoogleLoginEnabled"
+                               disabled="@IsGoogleDisabled()" />
+                Google login enabled
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.MicrosoftLoginEnabled"
+                               disabled="@IsMicrosoftDisabled()" />
+                Microsoft login enabled
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>Minimum password length</label>
+            <InputNumber class="form-control" @bind-Value="_model.PasswordMinLength" />
+            <div class="form-text">
+                Musi być co najmniej @_editor.MinPasswordLengthFloor.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label>Max failed login attempts</label>
+            <InputNumber class="form-control" @bind-Value="_model.MaxFailedLoginAttempts" />
+            <div class="form-text">
+                Nie może przekroczyć @_editor.MaxFailedLoginAttemptsCeiling.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.RequireDigit"
+                               disabled="@_editor.RequireDigitMandatory" />
+                Require digit
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.RequireSpecialChar"
+                               disabled="@_editor.RequireSpecialCharMandatory" />
+                Require special char
+            </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Zapisz</button>
+    </EditForm>
+
+    @if (!string.IsNullOrWhiteSpace(_successMessage))
+    {
+        <div class="alert alert-success mt-3">@_successMessage</div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(_errorMessage))
+    {
+        <div class="alert alert-danger mt-3">@_errorMessage</div>
+    }
+}
+
+@code {
+    private UpdateTenantLoginSettingsCommand? _model;
+    private TenantLoginSettingsEditorDto? _editor;
+    private bool _loading = true;
+    private string? _successMessage;
+    private string? _errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _editor = await TenantService.GetEditorAsync();
+            _model = CreateModel(_editor);
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        _successMessage = null;
+        _errorMessage = null;
+
+        try
+        {
+            if (_model is null)
+                return;
+
+            await TenantService.UpdateAsync(_model);
+
+            _editor = await TenantService.GetEditorAsync();
+            _model = CreateModel(_editor);
+
+            _successMessage = "Ustawienia tenantowe zapisane.";
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+    }
+
+    private static UpdateTenantLoginSettingsCommand CreateModel(TenantLoginSettingsEditorDto editor)
+    {
+        var model = new UpdateTenantLoginSettingsCommand
+        {
+            LocalLoginEnabled = editor.AllowTenantToDisableLocalLogin
+                ? editor.LocalLoginEnabled
+                : true,
+
+            GoogleLoginEnabled = editor.AllowGoogleLogin && editor.GoogleLoginEnabled,
+            MicrosoftLoginEnabled = editor.AllowMicrosoftLogin && editor.MicrosoftLoginEnabled,
+
+            PasswordMinLength = Math.Max(editor.PasswordMinLength, editor.MinPasswordLengthFloor),
+            MaxFailedLoginAttempts = Math.Min(editor.MaxFailedLoginAttempts, editor.MaxFailedLoginAttemptsCeiling),
+
+            RequireDigit = editor.RequireDigitMandatory || editor.RequireDigit,
+            RequireSpecialChar = editor.RequireSpecialCharMandatory || editor.RequireSpecialChar
+        };
+
+        EnforceExternalProviderLimit(model, editor.MaxExternalProvidersPerTenant);
+        return model;
+    }
+
+    private static void EnforceExternalProviderLimit(UpdateTenantLoginSettingsCommand model, int maxProviders)
+    {
+        var enabled =
+            (model.GoogleLoginEnabled ? 1 : 0) +
+            (model.MicrosoftLoginEnabled ? 1 : 0);
+
+        if (enabled <= maxProviders)
+            return;
+
+        if (maxProviders <= 0)
+        {
+            model.GoogleLoginEnabled = false;
+            model.MicrosoftLoginEnabled = false;
+            return;
+        }
+
+        if (maxProviders == 1 && model.GoogleLoginEnabled && model.MicrosoftLoginEnabled)
+        {
+            model.MicrosoftLoginEnabled = false;
+        }
+    }
+
+    private int CurrentExternalProvidersCount()
+    {
+        if (_model is null)
+            return 0;
+
+        return (_model.GoogleLoginEnabled ? 1 : 0) +
+               (_model.MicrosoftLoginEnabled ? 1 : 0);
+    }
+
+    private bool IsGoogleDisabled()
+    {
+        if (_editor is null || _model is null)
+            return true;
+
+        if (!_editor.AllowGoogleLogin)
+            return true;
+
+        return !_model.GoogleLoginEnabled &&
+               CurrentExternalProvidersCount() >= _editor.MaxExternalProvidersPerTenant;
+    }
+
+    private bool IsMicrosoftDisabled()
+    {
+        if (_editor is null || _model is null)
+            return true;
+
+        if (!_editor.AllowMicrosoftLogin)
+            return true;
+
+        return !_model.MicrosoftLoginEnabled &&
+               CurrentExternalProvidersCount() >= _editor.MaxExternalProvidersPerTenant;
+    }
+}

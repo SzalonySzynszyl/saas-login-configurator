@@ -1,0 +1,8 @@
+@page "/tenant"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "TenantAdmin")]
+
+<PageTitle>Tenant Dashboard</PageTitle>
+
+<h3>Tenant Dashboard</h3>
+
+<p>Ta strona jest dostępna tylko dla TenantAdmin.</p>

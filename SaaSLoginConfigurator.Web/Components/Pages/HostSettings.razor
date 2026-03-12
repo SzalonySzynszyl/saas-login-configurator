@@ -1,0 +1,141 @@
+@page "/host-settings"
+@rendermode InteractiveServer
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "HostAdmin")]
+@using SaaSLoginConfigurator.Application.Host
+@inject SaaSLoginConfigurator.Web.Services.HostLoginPolicyAppService HostService
+
+<PageTitle>Host Settings</PageTitle>
+
+<h3>Global Login Policy</h3>
+
+@if (_loading)
+{
+    <p>Ładowanie...</p>
+}
+else if (_model is null)
+{
+    <div class="alert alert-danger">Nie udało się załadować polityki.</div>
+}
+else
+{
+    <EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="HostSettingsForm">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.AllowTenantToDisableLocalLogin" />
+                Allow tenant to disable local login
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.AllowGoogleLogin" />
+                Allow Google login
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.AllowMicrosoftLogin" />
+                Allow Microsoft login
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>Minimum password length floor</label>
+            <InputNumber class="form-control" @bind-Value="_model.MinPasswordLengthFloor" />
+        </div>
+
+        <div class="mb-3">
+            <label>Max failed login attempts ceiling</label>
+            <InputNumber class="form-control" @bind-Value="_model.MaxFailedLoginAttemptsCeiling" />
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.RequireDigitMandatory" />
+                Require digit mandatory
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>
+                <InputCheckbox @bind-Value="_model.RequireSpecialCharMandatory" />
+                Require special char mandatory
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label>Max external providers per tenant</label>
+            <InputNumber class="form-control" @bind-Value="_model.MaxExternalProvidersPerTenant" />
+        </div>
+
+        <button class="btn btn-primary" type="submit">Zapisz</button>
+    </EditForm>
+
+    @if (!string.IsNullOrWhiteSpace(_successMessage))
+    {
+        <div class="alert alert-success mt-3">@_successMessage</div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(_errorMessage))
+    {
+        <div class="alert alert-danger mt-3">@_errorMessage</div>
+    }
+}
+
+@code {
+    private UpdateGlobalLoginPolicyCommand? _model;
+    private bool _loading = true;
+    private string? _successMessage;
+    private string? _errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var policy = await HostService.GetAsync();
+
+            _model = new UpdateGlobalLoginPolicyCommand
+            {
+                AllowTenantToDisableLocalLogin = policy.AllowTenantToDisableLocalLogin,
+                AllowGoogleLogin = policy.AllowGoogleLogin,
+                AllowMicrosoftLogin = policy.AllowMicrosoftLogin,
+                MinPasswordLengthFloor = policy.MinPasswordLengthFloor,
+                MaxFailedLoginAttemptsCeiling = policy.MaxFailedLoginAttemptsCeiling,
+                RequireDigitMandatory = policy.RequireDigitMandatory,
+                RequireSpecialCharMandatory = policy.RequireSpecialCharMandatory,
+                MaxExternalProvidersPerTenant = policy.MaxExternalProvidersPerTenant
+            };
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        _successMessage = null;
+        _errorMessage = null;
+
+        try
+        {
+            if (_model is null)
+                return;
+
+            await HostService.UpdateAsync(_model);
+            _successMessage = "Polityka zapisana.";
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+    }
+}

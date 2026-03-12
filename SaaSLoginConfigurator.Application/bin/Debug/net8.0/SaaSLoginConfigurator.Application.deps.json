@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "SaaSLoginConfigurator.Application/1.0.0": {
+        "dependencies": {
+          "SaaSLoginConfigurator.Domain": "1.0.0"
+        },
+        "runtime": {
+          "SaaSLoginConfigurator.Application.dll": {}
+        }
+      },
+      "SaaSLoginConfigurator.Domain/1.0.0": {
+        "runtime": {
+          "SaaSLoginConfigurator.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SaaSLoginConfigurator.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SaaSLoginConfigurator.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

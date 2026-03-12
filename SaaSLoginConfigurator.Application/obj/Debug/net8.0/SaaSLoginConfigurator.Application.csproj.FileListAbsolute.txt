@@ -1,0 +1,15 @@
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\bin\Debug\net8.0\SaaSLoginConfigurator.Application.deps.json
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\bin\Debug\net8.0\SaaSLoginConfigurator.Application.dll
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\bin\Debug\net8.0\SaaSLoginConfigurator.Application.pdb
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\bin\Debug\net8.0\SaaSLoginConfigurator.Domain.dll
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\bin\Debug\net8.0\SaaSLoginConfigurator.Domain.pdb
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLoginConfigurator.Application.csproj.AssemblyReference.cache
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLoginConfigurator.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLoginConfigurator.Application.AssemblyInfoInputs.cache
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLoginConfigurator.Application.AssemblyInfo.cs
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLoginConfigurator.Application.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLogi.A7B31F6E.Up2Date
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLoginConfigurator.Application.dll
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\refint\SaaSLoginConfigurator.Application.dll
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\SaaSLoginConfigurator.Application.pdb
+C:\Users\Lenovo\SaaSLoginConfigurator\SaaSLoginConfigurator.Application\obj\Debug\net8.0\ref\SaaSLoginConfigurator.Application.dll

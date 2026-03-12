@@ -1,0 +1,45 @@
+@page "/login"
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+
+<PageTitle>Login</PageTitle>
+
+<h3>Logowanie</h3>
+
+<form method="post" action="/account/login">
+    <AntiforgeryToken />
+
+    <div class="mb-3">
+        <label>Email / login</label>
+        <input class="form-control" type="text" name="email" />
+    </div>
+
+    <div class="mb-3">
+        <label>Hasło</label>
+        <input class="form-control" type="password" name="password" />
+    </div>
+
+    <div class="mb-3">
+        <label>
+            <input type="checkbox" name="rememberMe" value="true" />
+            Remember me
+        </label>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Zaloguj</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Error))
+{
+    <div class="alert alert-danger mt-3">@Error</div>
+}
+
+<div class="mt-4">
+    <p><strong>Host:</strong> host@local / Host123!</p>
+    <p><strong>Tenant:</strong> tenantadmin@acme.local / Tenant123!</p>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "error")]
+    public string? Error { get; set; }
+}

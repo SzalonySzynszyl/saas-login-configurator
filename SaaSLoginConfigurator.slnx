@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="SaaSLoginConfigurator.Application/SaaSLoginConfigurator.Application.csproj" />
+  <Project Path="SaaSLoginConfigurator.Domain/SaaSLoginConfigurator.Domain.csproj" />
+  <Project Path="SaaSLoginConfigurator.Infrastructure/SaaSLoginConfigurator.Infrastructure.csproj" />
+  <Project Path="SaaSLoginConfigurator.IntegrationTests/SaaSLoginConfigurator.IntegrationTests.csproj" />
+  <Project Path="SaaSLoginConfigurator.Web/SaaSLoginConfigurator.Web.csproj" />
+</Solution>
